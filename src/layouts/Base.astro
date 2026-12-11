@@ -1,0 +1,71 @@
+---
+import "../styles/global.css";
+import { CONFIG } from "../lib/lead.js";
+
+const title = "SelfEng Videokurs";
+const description =
+  "SelfEng videokursi: ingliz tilini 0 dan B2 gacha tizimli o‘rganing. Grammar, Speaking, Listening, Reading, Writing va Vocabulary darslari.";
+---
+
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://selfeng.uz/" />
+    <link rel="canonical" href="https://selfeng.uz/" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png?v=3" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <slot name="head" />
+
+    <!-- Meta Pixel Code -->
+    <script is:inline>
+      // the Buzzi Stats page preview (this page framed by stats.buzzi.uz or a pixolog.com / pixolog.uz host) must not reach the live pixel
+      if (!(window.top !== window && /^https:\/\/(stats\.buzzi\.uz|([a-z0-9-]+\.)*pixolog\.(com|uz))\//.test(document.referrer))) {
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      var go=function(){s.parentNode.insertBefore(t,s)};
+      if(b.readyState==='complete')go();else f.addEventListener('load',go,{once:true})}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '1101808509578039');
+      fbq('track', 'PageView');
+      }
+    </script>
+    <!-- End Meta Pixel Code -->
+    <!-- Buzzi Stats (go.pixolog.com): visits, button clicks, and each form opened / really sent. It runs first: the
+         first Umami script takes window.umami, and Buzzi's heatmap recorder signs its requests with it. -->
+    <script is:inline defer src="https://go.pixolog.com/script.js" data-website-id="f637f8fc-a924-4680-beab-b2c9469ee281" data-performance="true" data-exclude-hash="true"></script>
+    <script is:inline defer src="https://go.pixolog.com/clicks.js"></script>
+    <script is:inline defer src="https://stats.selfeng.uz/script.js" data-website-id="c46d55e9-c1db-43ea-9974-f6662c529f4a"></script>
+  </head>
+  <body>
+    <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1101808509578039&amp;ev=PageView&amp;noscript=1" alt="" /></noscript>
+    <slot />
+    <!-- Anonymous visit counter: once per session, random browser id -->
+    <script is:inline define:vars={{ visitEndpoint: CONFIG.visitEndpoint }}>
+      (function () {
+        if (!visitEndpoint) return;
+        // Buzzi Stats preview is not a visit
+        if (window.top !== window && /^https:\/\/(stats\.buzzi\.uz|([a-z0-9-]+\.)*pixolog\.(com|uz))\//.test(document.referrer)) return;
+        try {
+          if (sessionStorage.getItem("se_hit")) return;
+          sessionStorage.setItem("se_hit", "1");
+          var vid = localStorage.getItem("se_vid");
+          if (!vid) { vid = crypto.randomUUID(); localStorage.setItem("se_vid", vid); }
+          navigator.sendBeacon(visitEndpoint, new Blob([JSON.stringify({ vid: vid })], { type: "text/plain" }));
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

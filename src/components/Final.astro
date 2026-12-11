@@ -1,0 +1,40 @@
+---
+import LeadForm from "./LeadForm.jsx";
+import Skills from "./Skills.jsx";
+import { CONFIG } from "../lib/lead.js";
+import { Plane } from "./icons.js";
+---
+
+<section id="yonalishlar" class="on-blue mt-16 rounded-[44px] bg-[#1460e8] py-14 text-white md:mt-24 md:py-20 lg:mx-3 lg:rounded-[48px]">
+  <div class="mx-auto max-w-[760px] px-5 lg:max-w-[1100px] lg:px-8">
+    <h2 class="text-[2.1rem] leading-[1.05] font-black tracking-[-0.025em] text-balance md:text-5xl">
+      9 yo‘nalish, hammasi bitta dasturda
+    </h2>
+    <p class="mt-2 mb-8 text-[17px] font-bold text-white/85">Bosib ko‘ring: har biridan bitta misol.</p>
+    <Skills client:idle />
+  </div>
+</section>
+
+<section id="ariza" class="on-blue mt-3 rounded-t-[44px] bg-brand px-4 pt-14 pb-10 text-white lg:mx-3 lg:rounded-[48px] lg:pb-16">
+  <div class="mx-auto grid max-w-[1000px] gap-8 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-14">
+    <div class="px-1">
+      <h2 class="text-[2.3rem] leading-[1.04] font-black tracking-[-0.025em] text-balance md:text-5xl">Birinchi darsni bepul ko‘ring</h2>
+      <p class="mt-5 flex items-baseline gap-2">
+        <span class="text-[2.6rem] leading-none font-black tracking-tight md:text-6xl">880 000</span>
+        <span class="text-xl font-black">so‘m</span>
+      </p>
+      <p class="mt-1.5 text-[17px] font-bold text-white/85">1 yil uchun, 680+ videodars</p>
+    </div>
+
+    <div class="rounded-[32px] bg-white p-5 text-ink shadow-[0_30px_60px_-30px_rgba(5,20,60,.7)] md:p-7">
+      <LeadForm client:idle variant="inline" />
+    </div>
+  </div>
+
+  <footer class="mx-auto mt-12 flex max-w-[1000px] flex-wrap items-center justify-between gap-4 border-t border-white/20 px-1 pt-6 text-[15px] font-bold text-white/85">
+    <a href={CONFIG.supportUrl} target="_blank" rel="noopener" class="flex items-center gap-2 rounded-full bg-white/15 py-2 pr-4 pl-3 text-white hover:bg-white/25">
+      <Plane className="size-5" /> Telegramda savol bering
+    </a>
+    <span>© 2026 SelfEng</span>
+  </footer>
+</section>

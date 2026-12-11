@@ -1,0 +1,41 @@
+{
+  "name": "selfeng-landing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.9",
+    "@base-ui/react": "1.9.0",
+    "@fontsource-variable/nunito": "5.3.1",
+    "@maskito/core": "5.6.1",
+    "@maskito/phone": "5.6.1",
+    "@maskito/react": "5.6.1",
+    "@number-flow/react": "0.6.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@wojcieh/snow-drift": "2.0.8",
+    "astro": "7.4.14",
+    "canvas-confetti": "1.9.4",
+    "class-variance-authority": "0.7.1",
+    "cn": "0.5.2",
+    "libphonenumber-js": "1.13.18",
+    "lucide-react": "1.89.0",
+    "motion": "15.0.2",
+    "radix-ui": "1.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "rough-notation": "0.5.1",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@iconify-json/solar": "1.2.18",
+    "@svgr/core": "8.1.0",
+    "@svgr/plugin-jsx": "8.1.0",
+    "@types/react": "19.3.3",
+    "unplugin-icons": "24.0.0"
+  }
+}

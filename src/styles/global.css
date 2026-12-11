@@ -1,0 +1,239 @@
+@import "@fontsource-variable/nunito";
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
+  --color-ink: #15172a;
+  --color-ink-soft: #4a4f66;
+  --color-blue: #3390ec;
+  --color-blue-deep: #2481cc;
+  --color-blue-ink: #1c6fc0;
+  --color-sun: #ffd23f;
+  --color-sun-deep: #d9a900;
+  --color-sky: #e3f2fd;
+  --color-mint: #d3f3e2;
+  --color-lemon: #fff0b0;
+  --color-lilac: #ece4ff;
+  --color-peach: #ffe2d3;
+  --color-paper: #f4f5f7;
+  --color-line: #e4e6eb;
+  --color-good: #0e8a5a;
+  --color-bad: #d93b3b;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* shadcn tokens for the registry components (magicui, cult-ui, kokonutui, smoothui), mapped to our palette. */
+:root {
+  --background: #ffffff;
+  --foreground: #15172a;
+  --card: #ffffff;
+  --primary: #1460e8;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f5f7;
+  --secondary-foreground: #15172a;
+  --muted: #f4f5f7;
+  --muted-foreground: #4a4f66;
+  --accent: #e3f2fd;
+  --accent-foreground: #15172a;
+  --destructive: #d93b3b;
+  --border: #e4e6eb;
+  --input: #e4e6eb;
+  --ring: #2585ff;
+}
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-weight: 500;
+  }
+  ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+  input {
+    caret-color: var(--color-blue);
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+  .on-blue :focus-visible {
+    outline-color: #fff;
+  }
+  @media (pointer: fine) {
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-thumb { background: #c9d5e3; border-radius: 99px; border: 2px solid #fff; }
+  }
+}
+
+@layer components {
+  /* Electric brand blue: bright at the top for the big headline, deep enough at the bottom for small white labels (5.4:1). */
+  .bg-brand {
+    background: radial-gradient(120% 75% at 50% 0%, #3a9bff 0%, #1f7bff 48%, #1460e8 100%);
+  }
+  /* The brand's chunky button: it sits on its own ledge and presses into it. */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2 rounded-full font-black whitespace-nowrap select-none;
+    transition: transform 120ms var(--ease-out-expo), box-shadow 120ms var(--ease-out-expo), background-color 160ms;
+  }
+  .btn:active {
+    transform: translateY(4px);
+  }
+  .btn-sun {
+    @apply bg-sun text-ink;
+    box-shadow: 0 5px 0 var(--color-sun-deep);
+  }
+  .btn-sun:active {
+    box-shadow: 0 1px 0 var(--color-sun-deep);
+  }
+  .btn-sun:hover {
+    background: #ffda5c;
+  }
+  .btn-blue {
+    @apply bg-blue-ink text-white;
+    box-shadow: 0 5px 0 #15569a;
+  }
+  .btn-blue:active {
+    box-shadow: 0 1px 0 #15569a;
+  }
+  .btn-ghost {
+    @apply bg-sky text-blue-ink;
+  }
+  .btn-ghost:hover {
+    background: #d6ebfc;
+  }
+}
+
+/* "0 dan B2": the hand-drawn highlight comes from rough-notation (magicui Highlighter). */
+.marker {
+  position: relative;
+  z-index: 0;
+  color: var(--color-ink);
+  white-space: nowrap;
+  padding-inline: 0.12em;
+}
+
+
+/* Hero arrival: the video card lands, then the stickers pop onto it. Individual transform
+   properties keep each sticker's tilt (rotate) apart from its pop (scale) and bob (translate). */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes reel-in {
+    from { opacity: 0; transform: translateY(56px) scale(0.9); }
+  }
+  .video-card { animation: reel-in 900ms var(--ease-out-expo) 120ms both; }
+  @keyframes pop {
+    from { scale: 0; }
+  }
+  .sticker { animation: pop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(600ms + var(--d) * 110ms) both; }
+  @keyframes bob {
+    50% { translate: 0 -7px; }
+  }
+  .sticker-bob { animation: bob 3.6s ease-in-out calc(var(--d) * -0.9s) infinite; }
+  @keyframes ring {
+    from { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.55); }
+    to { box-shadow: 0 0 0 26px rgba(255, 210, 63, 0); }
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    animation: ring 1.8s ease-out 1.4s infinite;
+  }
+  @keyframes float { 50% { translate: 0 -8px; } }
+  .story-float { animation: float 3.2s ease-in-out infinite; }
+
+  @supports (animation-timeline: view()) {
+    /* Skill tiles land with a small bounce as they scroll in. */
+    @keyframes land {
+      0% { scale: 0.4; opacity: 0; }
+      70% { scale: 1.08; opacity: 1; }
+      100% { scale: 1; }
+    }
+    .tile-pop {
+      animation: land linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 95%;
+    }
+  }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes shake {
+    20%, 60% { translate: -6px 0; }
+    40%, 80% { translate: 6px 0; }
+  }
+  .shake { animation: shake 360ms ease-in-out; }
+  @keyframes panel-in {
+    from { opacity: 0; translate: 0 12px; }
+  }
+  .skill-panel:not([hidden]) { animation: panel-in 380ms var(--ease-out-expo); }
+  @keyframes boing {
+    30% { rotate: -12deg; }
+    60% { rotate: 8deg; }
+    85% { rotate: -3deg; }
+  }
+  .skill-tab[data-active] .skill-icon { animation: boing 600ms ease-out; }
+}
+
+.sticky-bar {
+  transition: translate 360ms var(--ease-out-expo), opacity 240ms;
+}
+.sticky-bar[data-hidden] {
+  translate: 0 120%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticky-bar { transition: none; }
+  .btn, .btn:active { transition: none; transform: none; }
+}
+
+@theme inline {
+  --animate-pulse: pulse var(--duration) ease-out infinite;
+  --animate-pulse-ripple: pulse-ripple var(--duration) cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  @keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
+    }
+  50% {
+    box-shadow: 0 0 0 var(--distance) var(--pulse-color, oklch(from var(--bg) l c h / 0.5));
+    }
+  }
+  @keyframes pulse-ripple {
+  0% {
+    box-shadow: 0 0 0 0 oklch(from var(--pulse-color, var(--bg)) l c h / 1);
+    }
+  100% {
+    box-shadow: 0 0 0 var(--distance) oklch(from var(--pulse-color, var(--bg)) l c h / 0);
+    }
+  }
+}

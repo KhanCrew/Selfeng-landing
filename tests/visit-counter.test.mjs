@@ -50,7 +50,8 @@ test("worker records hits, rejects bots/bad ids, protects stats", async () => {
 });
 
 test("landing sends one anonymous beacon per session when endpoint is set", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
-  assert.match(html, /visitEndpoint:/);
-  assert.match(html, /sendBeacon\(CONFIG\.visitEndpoint/);
+  const layout = await readFile(new URL("../src/layouts/Base.astro", import.meta.url), "utf8");
+  assert.match(layout, /visitEndpoint: CONFIG\.visitEndpoint/);
+  assert.match(layout, /sessionStorage\.getItem\("se_hit"\)/);
+  assert.match(layout, /navigator\.sendBeacon\(visitEndpoint/);
 });

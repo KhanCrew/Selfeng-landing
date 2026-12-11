@@ -1,0 +1,88 @@
+---
+import { Image, Picture } from "astro:assets";
+import logo from "../assets/selfeng-logo-header.webp";
+import poster from "../assets/intro-poster.webp";
+import bekzod from "../assets/bekzod.jpg";
+import { Play } from "./icons.js";
+import { HeroVideoDialog } from "./ui/hero-video-dialog";
+import { Highlighter } from "./ui/highlighter";
+import Count from "./Count.jsx";
+import { CONFIG } from "../lib/lead.js";
+
+// Skill stickers stuck on the video's edges: the headline's "skill chips".
+const STICKERS = [
+  { name: "Listening", img: "listening", pos: "left-[3%] -top-5 rotate-[-7deg] md:-top-7", d: 0 },
+  { name: "Speaking", img: "speaking", pos: "right-[3%] -top-4 rotate-[6deg] md:top-[30%] md:-right-4 lg:-right-8", d: 1 },
+  { name: "Grammar", img: "grammar", pos: "hidden -left-4 top-[52%] rotate-[-4deg] md:block lg:-left-8", d: 2 },
+];
+
+const FACTS = [
+  { label: "Tajriba", value: null, to: 12, unit: "yil", note: "tajriba" },
+  { label: "Darslar", value: null, to: 680, suffix: "+", note: "videodars" },
+  { label: "Narx", value: "880 ming", note: "so‘m, 1 yilga" },
+];
+---
+
+<section id="top" class="on-blue relative overflow-hidden rounded-b-[44px] bg-brand text-white lg:mx-3 lg:mt-3 lg:rounded-[48px]">
+  <div class="mx-auto max-w-[1120px] px-5 pt-4 pb-10 md:px-8 lg:px-12 lg:pt-8 lg:pb-14">
+    <a href="#top" aria-label="SelfEng bosh sahifa" class="inline-block">
+      <Image src={logo} alt="SelfEng" width={103} height={28} loading="eager" class="h-7 w-auto brightness-0 invert" />
+    </a>
+
+    <h1 class="mt-6 text-[2.6rem] leading-[1.02] font-black tracking-[-0.03em] text-balance md:text-[3.6rem] lg:mt-8 lg:text-center lg:text-[4.2rem]">
+      Ingliz tilini <Highlighter client:load action="highlight" color="#ffd23f" strokeWidth={2} animationDuration={700} iterations={2} padding={4}><span class="marker">0&nbsp;dan&nbsp;B2</span></Highlighter> gacha tizimli o‘rganing
+    </h1>
+
+    <div class="video-stage relative -mx-2 mt-9 md:mx-auto md:max-w-[960px] lg:mt-12">
+      <HeroVideoDialog client:load videoSrc={CONFIG.youtubeEmbedUrl + "?autoplay=1&rel=0&playsinline=1"} label="Kurs bilan tanishuv videosini ko‘rish, 6 daqiqa" title="SelfEng kursi bilan tanishuv videosi">
+      <span class="video-card relative block aspect-video w-full overflow-hidden rounded-[26px] bg-ink shadow-[0_40px_80px_-30px_rgba(5,20,60,.75)] ring-4 ring-white/25 md:rounded-[34px] md:ring-[6px]">
+        <Picture
+          src={poster}
+          formats={["avif", "webp"]}
+          widths={[720, 1280]}
+          sizes="(min-width: 1120px) 1024px, 100vw"
+          alt="Bekzod Botirov kurs haqida gapiryapti"
+          loading="eager"
+          fetchpriority="high"
+          class="absolute inset-0 size-full object-cover transition-transform duration-700 ease-(--ease-out-expo) group-hover:scale-[1.03]"
+        />
+        <span class="absolute inset-0 bg-[linear-gradient(to_top,rgba(8,14,34,.8)_0%,rgba(8,14,34,0)_42%)]" aria-hidden="true"></span>
+        <span class="absolute inset-0 grid place-items-center" aria-hidden="true">
+          <span class="play relative grid h-[58px] w-[84px] place-items-center rounded-[20px] bg-sun text-ink shadow-[0_6px_0_var(--color-sun-deep),0_20px_40px_-10px_rgba(0,0,0,.55)] transition-transform duration-200 ease-(--ease-out-expo) group-hover:scale-105 group-active:translate-y-1 group-active:scale-95 md:h-[84px] md:w-[120px] md:rounded-[28px]">
+            <Play className="ml-1 size-8 md:size-11" />
+          </span>
+        </span>
+        <span class="absolute inset-x-4 bottom-3.5 flex items-center gap-3 md:inset-x-7 md:bottom-6" aria-hidden="true">
+          <Image src={bekzod} alt="" width={96} height={96} class="hidden size-12 shrink-0 rounded-full object-cover object-[50%_20%] ring-2 ring-white/70 md:block" />
+          <span class="grid min-w-0 flex-1">
+            <span class="text-[16px] leading-tight font-black text-balance md:text-[26px]">Kurs haqida hammasi shu videoda</span>
+            <span class="text-[13px] font-bold text-white/80 md:text-base">Bekzod Botirov</span>
+          </span>
+          <span class="shrink-0 rounded-lg bg-black/70 px-2 py-0.5 text-[13px] font-black md:text-base">6:00</span>
+        </span>
+      </span>
+      </HeroVideoDialog>
+
+      {STICKERS.map((s) => (
+        <span class={`sticker absolute z-10 ${s.pos}`} style={`--d:${s.d}`} lang="en" aria-hidden="true">
+          <span class="sticker-bob flex items-center gap-1 rounded-2xl bg-white py-1 pr-3 pl-1 text-[14px] font-black text-ink shadow-[0_14px_28px_-12px_rgba(5,20,60,.6)] md:gap-1.5 md:rounded-[20px] md:py-1.5 md:pr-4 md:pl-1.5 md:text-[18px]">
+            <img src={`/icons/${s.img}.webp`} alt="" width="48" height="48" class="size-8 md:size-12" />
+            {s.name}
+          </span>
+        </span>
+      ))}
+    </div>
+
+    <dl class="mt-9 flex justify-between gap-2 px-1 text-center md:mt-12 md:justify-center md:gap-20">
+      {FACTS.map((f) => (
+        <div>
+          <dt class="sr-only">{f.label}</dt>
+          <dd class="flex h-10 items-center justify-center gap-[0.22em] text-[2rem] leading-none font-black tracking-tight whitespace-nowrap md:h-14 md:text-5xl">
+            {f.value ?? <><Count client:visible to={f.to} suffix={f.suffix} />{f.unit}</>}
+          </dd>
+          <dd class="mt-1.5 text-[15px] font-bold text-white/85 md:text-lg">{f.note}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

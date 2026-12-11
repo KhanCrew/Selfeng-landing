@@ -1,0 +1,20 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import Path from "../components/Path.astro";
+import Final from "../components/Final.astro";
+import StickyBar from "../components/StickyBar.astro";
+import LeadSheet from "../components/LeadSheet.jsx";
+import Snow from "../components/Snow.jsx";
+---
+
+<Base>
+  <main>
+    <Hero />
+    <Path />
+    <Final />
+  </main>
+  <Snow client:idle />
+  <StickyBar />
+  <LeadSheet client:load />
+</Base>
