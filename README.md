@@ -11,7 +11,9 @@ bun run build    # static output in dist/
 bun run test     # node --test tests/*.test.mjs
 ```
 
-Deploy: `.github/workflows/pages.yml` builds and publishes to GitHub Pages **only on a push to `main`**. Other branches never deploy.
+Deploy: selfeng.uz runs in Coolify (app `selfeng-landing`), which redeploys on every push to `main`. The app must use the **Dockerfile** build pack: `Dockerfile` runs the tests and the build, `nginx.conf` serves `dist/`. With the old static build pack (repo root as the site) this branch has no `index.html` to serve, so switch the build pack before merging to `main`.
+
+Try the production image: `docker build -t selfeng-landing . && docker run --rm -p 8080:80 selfeng-landing`.
 
 ## Where things live
 

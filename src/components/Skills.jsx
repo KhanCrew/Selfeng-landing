@@ -35,13 +35,13 @@ export default function Skills() {
                 style={{ top: `${SHELF[s.icon][0]}%`, left: `${SHELF[s.icon][1] + SHELF[s.icon][2] / 2}%`, width: `${SHELF[s.icon][2]}%` }}
               />
             </span>
-            <span lang="en" className="text-center text-[14px] leading-tight font-black text-white/80 transition-colors group-data-active:text-sun md:text-[17px]">{s.name}</span>
+            <span lang="en" className="rounded-full px-2 py-0.5 text-center text-[14px] leading-tight font-black whitespace-nowrap text-ink transition-colors group-data-active:bg-coral-night group-data-active:text-sun md:text-[17px]">{s.name}</span>
           </Tabs.Tab>
         ))}
       </Tabs.List>
 
       {SKILLS.map((s) => (
-        <Tabs.Panel key={s.icon} value={s.icon} className="skill-panel mt-6 max-w-[560px] rounded-[28px] lg:mt-0 lg:max-w-none lg:py-10 bg-[#0b2f8a] shadow-[0_24px_48px_-24px_rgba(5,20,60,.8)] px-6 py-6 text-white md:px-8 md:py-7">
+        <Tabs.Panel key={s.icon} value={s.icon} className="skill-panel mt-6 max-w-[560px] rounded-[28px] lg:mt-0 lg:max-w-none lg:py-10 bg-coral-night shadow-[0_24px_48px_-24px_rgba(90,10,25,.7)] px-6 py-6 text-white md:px-8 md:py-7">
           <p className="text-[15px] font-black text-sun" lang="en">{s.name}</p>
           {s.fix ? (
             <p className="mt-2 text-[1.6rem] leading-snug font-black md:text-3xl" lang="en">

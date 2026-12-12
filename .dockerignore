@@ -1,0 +1,7 @@
+.git
+.astro
+.wrangler
+dist
+node_modules
+docs
+new dizayn

@@ -28,9 +28,9 @@ export function checkPhone(value) {
   return "";
 }
 
-export function buildLead({ name, phone, source, website = "" }) {
+export function buildLead({ name, phone, source, website = "", submissionId = crypto.randomUUID() }) {
   return {
-    submissionId: crypto.randomUUID(),
+    submissionId,
     name: name.trim(),
     phone: "+998" + digitsOf(phone),
     source,
@@ -44,12 +44,15 @@ export const stat = (name, step) => {
   if (typeof window !== "undefined" && window.buzzi) window.buzzi.form(name, step);
 };
 
-// Resolves once the CRM bridge accepted the lead; throws otherwise.
+const SEND_TIMEOUT_MS = 20_000;
+
+// Resolves once the CRM bridge accepted the lead; throws otherwise, also when the network hangs.
 export async function sendLead(lead, fetchImpl = fetch) {
   const res = await fetchImpl(CONFIG.leadEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(lead),
+    signal: globalThis.AbortSignal?.timeout?.(SEND_TIMEOUT_MS),
   });
   if (!res.ok) throw new Error("HTTP " + res.status);
 }

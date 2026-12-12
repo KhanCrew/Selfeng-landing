@@ -1,4 +1,4 @@
-// Rim and glow recoloured from cult-ui's pink/purple to the SelfEng blue and sun.
+// Rim and glow recoloured from cult-ui's pink/purple to the SelfEng V3 coral and sun.
 import { forwardRef, useId, type ComponentProps, type ReactNode } from "react"
 import { Input as InputPrimitive } from "@base-ui/react/input"
 import { motion, useReducedMotion } from "motion/react"
@@ -52,7 +52,7 @@ function AnimatedControlShell({
               className="absolute inset-0 blur-2xl"
               style={{
                 background:
-                  "radial-gradient(90% 70% at 50% 100%, rgba(37,133,255,0.26), rgba(20,96,232,0.1) 48%, transparent 62%)",
+                  "radial-gradient(90% 70% at 50% 100%, rgba(255,149,122,0.22), rgba(255,106,109,0.08) 48%, transparent 62%)",
               }}
             />
             <div
@@ -76,7 +76,7 @@ function AnimatedControlShell({
             className="-bottom-4 absolute h-14 w-44 blur-xl"
             style={{
               background:
-                "linear-gradient(90deg, #2585ff, #1460e8, #5aa9ff, #2585ff)",
+                "linear-gradient(90deg, #ffb3a3, #ff957a, #ffd2c8, #ffb3a3)",
             }}
             transition={{
               duration: reduceMotion ? 0.01 : 6,
@@ -105,7 +105,7 @@ function AnimatedControlShell({
       */}
       <div
         className={cn(
-          "relative z-1 border border-[color-mix(in_oklch,var(--border)_72%,oklch(0.88_0.06_255))] outline-none",
+          "relative z-1 border border-[color-mix(in_oklch,var(--border)_72%,oklch(0.88_0.06_25))] outline-none",
           "shadow-[0_1px_2px_rgba(0,0,0,0.03),0_6px_18px_rgba(0,0,0,0.04)]",
           "dark:border-border/80 dark:shadow-[0_1px_2px_rgba(0,0,0,0.28),0_6px_22px_rgba(0,0,0,0.32)]",
           /* Inset rim only — concentric with 11px border − 1px (see `CONTENT_RADIUS`). */

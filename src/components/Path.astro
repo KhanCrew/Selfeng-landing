@@ -2,6 +2,7 @@
 import Stages from "./Stages.jsx";
 ---
 
-<section id="bosqichlar">
+<!-- clip: the stage texts wait 48px to the right, which would widen the page on phones and push the sticky bar off screen -->
+<section id="bosqichlar" class="overflow-x-clip">
   <Stages client:idle />
 </section>

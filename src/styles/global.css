@@ -5,20 +5,26 @@
 
 @theme {
   --font-sans: "Nunito Variable", ui-rounded, system-ui, sans-serif;
-  --color-ink: #15172a;
-  --color-ink-soft: #4a4f66;
-  --color-blue: #3390ec;
-  --color-blue-deep: #2481cc;
-  --color-blue-ink: #1c6fc0;
+  /* SelfEng V3 coral takes every role the old blue had; yellow stays the action colour. */
+  --color-canvas: #faf7f6;
+  --color-ink: #231f20;
+  --color-ink-soft: #7a6f72;
+  --color-coral: #f2546a;
+  --color-coral-from: #ff546a;
+  --color-coral-mid: #fe8271;
+  --color-coral-to: #ff9d7c;
+  --color-coral-deep: #d9435a;
+  --color-coral-ink: #c22f48;
+  --color-coral-night: #9c2740;
   --color-sun: #ffd23f;
   --color-sun-deep: #d9a900;
-  --color-sky: #e3f2fd;
+  --color-tint: #ffe9e5;
   --color-mint: #d3f3e2;
   --color-lemon: #fff0b0;
   --color-lilac: #ece4ff;
   --color-peach: #ffe2d3;
-  --color-paper: #f4f5f7;
-  --color-line: #e4e6eb;
+  --color-paper: #f1eae8;
+  --color-line: #f6e7e5;
   --color-good: #0e8a5a;
   --color-bad: #d93b3b;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
@@ -27,21 +33,21 @@
 
 /* shadcn tokens for the registry components (magicui, cult-ui, kokonutui, smoothui), mapped to our palette. */
 :root {
-  --background: #ffffff;
-  --foreground: #15172a;
+  --background: #faf7f6;
+  --foreground: #231f20;
   --card: #ffffff;
-  --primary: #1460e8;
+  --primary: #f2546a;
   --primary-foreground: #ffffff;
-  --secondary: #f4f5f7;
-  --secondary-foreground: #15172a;
-  --muted: #f4f5f7;
-  --muted-foreground: #4a4f66;
-  --accent: #e3f2fd;
-  --accent-foreground: #15172a;
+  --secondary: #f1eae8;
+  --secondary-foreground: #231f20;
+  --muted: #f1eae8;
+  --muted-foreground: #7a6f72;
+  --accent: #ffe9e5;
+  --accent-foreground: #231f20;
   --destructive: #d93b3b;
-  --border: #e4e6eb;
-  --input: #e4e6eb;
-  --ring: #2585ff;
+  --border: #f6e7e5;
+  --input: #f6e7e5;
+  --ring: #231f20;
 }
 @theme inline {
   --color-background: var(--background);
@@ -68,7 +74,7 @@
     text-size-adjust: 100%;
   }
   body {
-    @apply bg-white font-sans text-ink antialiased;
+    @apply bg-canvas font-sans text-ink antialiased;
     font-weight: 500;
   }
   ::selection {
@@ -76,26 +82,30 @@
     color: var(--color-ink);
   }
   input {
-    caret-color: var(--color-blue);
+    caret-color: var(--color-coral);
   }
   :focus-visible {
     outline: 3px solid var(--color-ink);
     outline-offset: 3px;
     border-radius: 12px;
   }
-  .on-blue :focus-visible {
+  .on-brand :focus-visible {
     outline-color: #fff;
   }
   @media (pointer: fine) {
     ::-webkit-scrollbar { width: 10px; height: 10px; }
-    ::-webkit-scrollbar-thumb { background: #c9d5e3; border-radius: 99px; border: 2px solid #fff; }
+    ::-webkit-scrollbar-thumb { background: #e3d3d0; border-radius: 99px; border: 2px solid var(--color-canvas); }
   }
 }
 
 @layer components {
-  /* Electric brand blue: bright at the top for the big headline, deep enough at the bottom for small white labels (5.4:1). */
+  /* The V3 "continue" card, colour for colour (fitted to the prototype): coral top left, peach bottom right,
+     a soft white glow top right and a fainter one bottom left. Percentages keep the places at any block size. */
   .bg-brand {
-    background: radial-gradient(120% 75% at 50% 0%, #3a9bff 0%, #1f7bff 48%, #1460e8 100%);
+    background:
+      radial-gradient(36% 77% at 86% 6%, rgb(255 255 255 / 0.22), transparent),
+      radial-gradient(26% 42% at 13% 84%, rgb(255 255 255 / 0.125), transparent),
+      linear-gradient(to bottom right, var(--color-coral-from), var(--color-coral-mid) 73%, var(--color-coral-to));
   }
   /* The brand's chunky button: it sits on its own ledge and presses into it. */
   .btn {
@@ -115,18 +125,18 @@
   .btn-sun:hover {
     background: #ffda5c;
   }
-  .btn-blue {
-    @apply bg-blue-ink text-white;
-    box-shadow: 0 5px 0 #15569a;
+  .btn-coral {
+    @apply bg-coral-deep text-white;
+    box-shadow: 0 5px 0 #a92c43;
   }
-  .btn-blue:active {
-    box-shadow: 0 1px 0 #15569a;
+  .btn-coral:active {
+    box-shadow: 0 1px 0 #a92c43;
   }
   .btn-ghost {
-    @apply bg-sky text-blue-ink;
+    @apply bg-tint text-coral-ink;
   }
   .btn-ghost:hover {
-    background: #d6ebfc;
+    background: #ffdcd6;
   }
 }
 
@@ -177,7 +187,10 @@
       100% { scale: 1; }
     }
     .tile-pop {
-      animation: land linear both;
+      /* Longhands: the CSS minifier folds animation-timeline into the shorthand, which browsers reject. */
+      animation-name: land;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
       animation-timeline: view();
       animation-range: entry 5% entry 95%;
     }
@@ -201,6 +214,17 @@
     85% { rotate: -3deg; }
   }
   .skill-tab[data-active] .skill-icon { animation: boing 600ms ease-out; }
+}
+
+/* No JavaScript yet (slow network) or at all: the stages must not stay invisible. */
+@keyframes stage-fallback {
+  to { opacity: 1; transform: none; }
+}
+.stages:not([data-live]) [style*="transform"] {
+  animation: stage-fallback 300ms 4s ease-out forwards;
+}
+@media (scripting: none) {
+  .stages:not([data-live]) [style*="transform"] { animation-delay: 0s; }
 }
 
 .sticky-bar {

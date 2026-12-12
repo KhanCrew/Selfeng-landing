@@ -1,8 +1,8 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useMaskito } from "@maskito/react";
 import { maskitoPhone } from "@maskito/phone";
 import metadata from "libphonenumber-js/min/metadata";
-import { CONFIG, MODES, buildLead, checkName, checkPhone, sendLead, stat, trackLead } from "../lib/lead.js";
+import { CONFIG, MODES, buildLead, checkName, checkPhone, digitsOf, sendLead, stat, trackLead } from "../lib/lead.js";
 import { Arrow, Check, Lock, Plane, Warn } from "./icons.js";
 import { HaloInput } from "./ui/halo-input";
 import ParticleButton from "./kokonutui/particle-button";
@@ -18,7 +18,7 @@ const INTENTS = {
 // Brand-coloured burst when a lead lands; loaded only then, skipped under reduced motion.
 const celebrate = () =>
   import("canvas-confetti").then(({ default: confetti }) =>
-    confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ["#ffd23f", "#2585ff", "#1fc46a", "#ff8a1f", "#ffffff"], disableForReducedMotion: true, zIndex: 60 }),
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.7 }, colors: ["#ffd23f", "#ff5d73", "#1fc46a", "#ff8a1f", "#ffffff"], disableForReducedMotion: true, zIndex: 60 }),
   ).catch(() => {});
 
 const SEND_ERROR ="Ariza yuborilmadi. Internetni tekshirib, qayta urinib ko‘ring yoki Telegram orqali yozing.";
@@ -37,7 +37,7 @@ function Field({ id, label, error, children }) {
   );
 }
 
-const INPUT = "text-[18px] font-bold md:text-[18px] placeholder:font-semibold placeholder:text-ink-soft/60";
+const INPUT = "text-[18px] font-bold md:text-[18px] placeholder:font-semibold placeholder:text-ink-soft/80";
 const STATUS = { sending: "pending", success: "success", error: "error" };
 
 export default function LeadForm({ variant = "sheet", mode = "free" }) {
@@ -45,6 +45,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
   const maskRef = useMaskito({ options: PHONE_MASK });
   const [errors, setErrors] = useState({});
   const [state, setState] = useState({ step: "idle" });
+  const lastTry = useRef({});
   // Until React runs, a native submit would put the name and phone in the URL: keep the buttons off.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
@@ -65,8 +66,11 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
     }
     const { source, stat: statFor } = intents[intent];
     setState({ step: "sending", intent });
+    // A retry of the same lead keeps its id: the first try may have arrived even though the answer did not.
+    const key = [name.trim(), digitsOf(phone), source].join("|");
+    if (lastTry.current.key !== key) lastTry.current = { key, submissionId: crypto.randomUUID() };
     try {
-      await sendLead(buildLead({ name, phone, source, website: form.elements.website.value }));
+      await sendLead(buildLead({ name, phone, source, website: form.elements.website.value, submissionId: lastTry.current.submissionId }));
       trackLead();
       stat(statFor, "sent");
       setState({ step: "success", intent });
@@ -90,7 +94,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
           {free ? "Bepul dars Telegram botda ochilyapti." : "Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz."}
         </p>
         {free && (
-          <a href={CONFIG.telegramUrl} className="btn btn-blue mt-5 h-14 px-7 text-[18px]">
+          <a href={CONFIG.telegramUrl} className="btn btn-coral mt-5 h-14 px-7 text-[18px]">
             <Plane className="size-6" /> Telegramni ochish
           </a>
         )}
@@ -154,7 +158,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
           <ParticleButton
             type="submit" name="intent" value="info" disabled={sending} status={statusOf("info")} fitContent={false}
             pendingLabel="Yuborilmoqda" successLabel="Yuborildi" errorLabel="Qayta urinish"
-            className={`btn h-[60px] rounded-full font-black px-6 text-[18px] disabled:opacity-70 ${variant === "inline" ? "btn-ghost bg-sky text-blue-ink hover:bg-[#d6ebfc]" : "btn-blue bg-blue-ink text-white hover:bg-blue-ink"}`}
+            className={`btn h-[60px] rounded-full font-black px-6 text-[18px] disabled:opacity-70 ${variant === "inline" ? "btn-ghost bg-tint text-coral-ink hover:bg-[#ffdcd6]" : "btn-coral bg-coral-deep text-white hover:bg-coral-deep"}`}
           >
             {variant === "inline" ? "Savolim bor" : "Yuborish"}
           </ParticleButton>

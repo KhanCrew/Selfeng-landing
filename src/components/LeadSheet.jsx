@@ -26,7 +26,13 @@ export default function LeadSheet() {
       stat(MODES[btn.dataset.open].stat, "open");
     };
     document.addEventListener("click", onClick);
-    return () => document.removeEventListener("click", onClick);
+    window.leadSheetReady = true;
+    if (window.leadSheetEarly) onClick({ target: window.leadSheetEarly }); // tapped before this ran, see StickyBar.astro
+    return () => {
+      document.removeEventListener("click", onClick);
+      window.leadSheetReady = false;
+      window.leadSheetEarly = null;
+    };
   }, []);
 
   const c = COPY[mode];
@@ -34,13 +40,13 @@ export default function LeadSheet() {
     <Drawer.Root open={open} onOpenChange={setOpen}>
       <Drawer.VirtualKeyboardProvider>
         <Drawer.Portal>
-          <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-[#0b1430] opacity-[calc(0.55*(1-var(--drawer-swipe-progress)))] transition-opacity duration-[450ms] ease-(--ease-sheet) data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute" />
+          <Drawer.Backdrop className="fixed inset-0 z-50 min-h-dvh bg-ink opacity-[calc(0.55*(1-var(--drawer-swipe-progress)))] transition-opacity duration-[450ms] ease-(--ease-sheet) data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute" />
           <Drawer.Viewport className="fixed inset-0 z-50 flex items-end justify-center">
             <Drawer.Popup
               ref={popup}
               initialFocus={() => popup.current?.querySelector("input[name=name]")}
               finalFocus={trigger}
-              className="relative -mb-12 max-h-[calc(92dvh+3rem)] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[32px] bg-white px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px)+3rem)] text-ink shadow-[0_-20px_60px_-20px_rgba(10,20,50,.45)] outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-[450ms] ease-(--ease-sheet) data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:select-none sm:px-7"
+              className="relative -mb-12 max-h-[calc(92dvh+3rem)] w-full max-w-[520px] overflow-y-auto overscroll-contain rounded-t-[32px] bg-white px-5 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px)+3rem)] text-ink shadow-[0_-20px_60px_-20px_rgba(120,40,40,.35)] outline-none [transform:translateY(var(--drawer-swipe-movement-y))] transition-transform duration-[450ms] ease-(--ease-sheet) data-ending-style:[transform:translateY(calc(100%-3rem+2px))] data-starting-style:[transform:translateY(calc(100%-3rem+2px))] data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:select-none sm:px-7"
             >
               <div className="mx-auto h-1.5 w-12 rounded-full bg-line" aria-hidden="true" />
               <Drawer.Close className="absolute top-3 right-3 grid size-11 place-items-center rounded-full text-ink-soft hover:bg-paper" aria-label="Yopish">
@@ -53,7 +59,7 @@ export default function LeadSheet() {
                 <LeadForm key={mode} variant="sheet" mode={mode} />
                 {mode === "info" && (
                   <p className="mt-4 text-center text-[15px] font-bold text-ink-soft">
-                    yoki <a href={CONFIG.supportUrl} target="_blank" rel="noopener" className="text-blue-ink underline decoration-2 underline-offset-4">Telegramda yozing</a>
+                    yoki <a href={CONFIG.supportUrl} target="_blank" rel="noopener" className="text-coral-ink underline decoration-2 underline-offset-4">Telegramda yozing</a>
                   </p>
                 )}
               </Drawer.Content>

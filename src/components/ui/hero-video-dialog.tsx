@@ -63,7 +63,7 @@ export function HeroVideoDialog({ videoSrc, label, title, className, children }:
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setOpen(false)}
-            className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgb(6_10_24/.9)] backdrop-blur-md"
+            className="fixed inset-0 z-[70] flex items-center justify-center bg-[rgb(35_31_32/.92)] backdrop-blur-md"
           >
             <motion.div
               initial={{ scale: 0.5, opacity: 0 }}
@@ -73,6 +73,7 @@ export function HeroVideoDialog({ videoSrc, label, title, className, children }:
               className="relative mx-3 aspect-video w-full max-w-[1100px]"
               onClick={(e) => e.stopPropagation()}
             >
+              <span tabIndex={0} onFocus={() => closer.current?.focus()} />
               <button
                 ref={closer}
                 type="button"
@@ -89,6 +90,8 @@ export function HeroVideoDialog({ videoSrc, label, title, className, children }:
                   allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
                 />
               </div>
+              {/* Focus leaving either end of the dialog comes back to the close button. */}
+              <span tabIndex={0} onFocus={() => closer.current?.focus()} />
             </motion.div>
           </motion.div>
         )}

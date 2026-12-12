@@ -31,6 +31,14 @@ test("buildLead keeps the CRM payload shape", () => {
   assert.match(lead.submissionId, /^[0-9a-f-]{36}$/);
 });
 
+test("a retry can keep its submissionId, and a hanging request is cut off", async () => {
+  const submissionId = "13abdacd-a0da-40eb-b7f0-609ea00000d3";
+  assert.equal(buildLead({ name: "Ali", phone: "901234567", source: "form-info", submissionId }).submissionId, submissionId);
+  let signal;
+  await sendLead({}, async (_url, init) => ((signal = init.signal), { ok: true }));
+  assert.ok(signal instanceof AbortSignal);
+});
+
 test("sendLead posts JSON and throws when the CRM refuses", async () => {
   const calls = [];
   await sendLead({ a: 1 }, async (url, init) => (calls.push([url, init]), { ok: true }));

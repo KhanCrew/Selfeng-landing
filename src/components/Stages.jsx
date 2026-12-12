@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { motion, MotionConfig } from "motion/react";
 import { STAGES } from "../data/content.js";
 
@@ -5,7 +6,7 @@ import { STAGES } from "../data/content.js";
 const LOOK = [
   { img: "foundation", ink: "#0b7a3e" },
   { img: "building", ink: "#b4521c" },
-  { img: "fluency", ink: "#1460e8" },
+  { img: "fluency", ink: "#c22f48" },
   { img: "confidence", ink: "#8a6a00" },
 ];
 const LEVELS = ["0", "A1", "A2", "B1", "B2"];
@@ -15,22 +16,26 @@ const STEP = 0.4; // seconds between stages; the level bar fills at the same pac
 // and as it passes each level that stage's 3D icon flips in and its text slides in from the right.
 export default function StageStory() {
   const n = STAGES.length;
+  // Until React runs, global.css shows the stages by itself after a few seconds (.stages:not([data-live])).
+  const [live, setLive] = useState(false);
+  useEffect(() => setLive(true), []);
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        className="mx-auto max-w-[1000px] px-5 pt-14 pb-4 md:pt-20"
+        className="stages mx-auto max-w-[1000px] px-5 pt-14 pb-4 md:pt-20"
+        data-live={live || undefined}
         initial="hidden"
         whileInView="shown"
         viewport={{ once: true, amount: 0.35 }}
       >
         <h2 className="text-[2.1rem] leading-[1.05] font-black tracking-[-0.025em] text-balance md:text-5xl">
-          4 bosqichdan o‘tib <span className="text-blue-ink">B2</span> ga chiqasiz
+          4 bosqichdan o‘tib <span className="text-coral">B2</span> ga chiqasiz
         </h2>
 
         <div className="mt-5 md:mt-7" aria-hidden="true">
           <div className="h-3 overflow-hidden rounded-full bg-line">
             <motion.div
-              className="h-full origin-left rounded-full bg-[#2585ff]"
+              className="h-full origin-left rounded-full bg-linear-to-r from-coral-from to-coral-to"
               variants={{ hidden: { scaleX: 0.03 }, shown: { scaleX: 1, transition: { duration: STEP * n + 0.3, ease: "easeInOut" } } }}
             />
           </div>
@@ -49,7 +54,7 @@ export default function StageStory() {
                   shown: { opacity: 1, scale: 1, rotateY: 0, transition: { type: "spring", bounce: 0.45, duration: 0.8, delay: 0.2 + i * STEP } },
                 }}
               >
-                <img src={`/icons/${LOOK[i].img}.webp`} alt="" width="96" height="96" className="story-float size-[76px] max-w-none drop-shadow-[0_14px_18px_rgba(20,60,140,.22)] md:size-24" style={{ animationDelay: `${i * -0.8}s` }} />
+                <img src={`/icons/${LOOK[i].img}.webp`} alt="" width="96" height="96" className="story-float size-[76px] max-w-none drop-shadow-[0_14px_18px_rgba(120,50,50,.2)] md:size-24" style={{ animationDelay: `${i * -0.8}s` }} />
               </motion.div>
               <motion.div
                 variants={{

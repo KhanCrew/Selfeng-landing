@@ -5,7 +5,7 @@ import { PulsatingButton } from "./ui/pulsating-button";
 
 <!-- Always in reach of the thumb; steps aside only while the page's own form is on screen. -->
 <div data-sticky class="sticky-bar fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(12px,env(safe-area-inset-bottom))]">
-  <div class="mx-auto flex max-w-[460px] items-center gap-2 rounded-full bg-white/85 p-2 shadow-[0_18px_40px_-16px_rgba(10,20,50,.45)] ring-1 ring-black/5 backdrop-blur-xl">
+  <div class="mx-auto flex max-w-[460px] items-center gap-2 rounded-full bg-white/85 p-2 shadow-[0_18px_40px_-16px_rgba(120,40,40,.4)] ring-1 ring-black/5 backdrop-blur-xl">
     <PulsatingButton
       client:idle
       type="button"
@@ -13,15 +13,23 @@ import { PulsatingButton } from "./ui/pulsating-button";
       pulseColor="rgb(255 210 63 / .7)"
       distance="10px"
       duration="1.8s"
-      className="btn btn-sun h-14 flex-1 rounded-full bg-sun px-5 py-0 text-[19px] text-ink hover:bg-[#ffda5c] *:first:inline-flex *:first:items-center *:first:gap-2"
+      className="btn btn-sun h-14 flex-1 rounded-full bg-sun px-5 py-0 text-[19px] text-ink max-[374px]:px-2 max-[374px]:text-[17px] hover:bg-[#ffda5c] *:first:inline-flex *:first:items-center *:first:gap-2"
     >
       Bepul dars <Arrow className="size-5" />
     </PulsatingButton>
-    <button type="button" data-open="info" class="btn btn-ghost h-14 px-4 text-[16px]">
+    <button type="button" data-open="info" class="btn btn-ghost h-14 px-4 text-[16px] max-[374px]:gap-1.5 max-[374px]:px-3 max-[374px]:text-[14px]">
       <Chat className="size-6" /> Savolim bor
     </button>
   </div>
 </div>
+
+<script is:inline>
+  // A tap before LeadSheet is ready is remembered; LeadSheet opens it as soon as it mounts.
+  document.addEventListener("click", (e) => {
+    const btn = e.target.closest?.("[data-open]");
+    if (btn && !window.leadSheetReady) window.leadSheetEarly = btn;
+  });
+</script>
 
 <script>
   const bar = document.querySelector<HTMLElement>("[data-sticky]");
