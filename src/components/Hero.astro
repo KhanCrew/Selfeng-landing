@@ -1,6 +1,6 @@
 ---
 import { Image, Picture } from "astro:assets";
-import logo from "../assets/selfeng-logo-header.webp";
+import logo from "../assets/selfeng-logo-white.png";
 import poster from "../assets/intro-poster.webp";
 import bekzod from "../assets/bekzod.jpg";
 import { Play } from "./icons.js";
@@ -26,7 +26,7 @@ const FACTS = [
 <section id="top" class="on-brand relative overflow-hidden rounded-b-[44px] bg-brand text-white lg:mx-3 lg:mt-3 lg:rounded-[48px]">
   <div class="mx-auto max-w-[1120px] px-5 pt-4 pb-10 md:px-8 lg:px-12 lg:pt-8 lg:pb-14">
     <a href="#top" aria-label="SelfEng bosh sahifa" class="inline-block">
-      <Image src={logo} alt="SelfEng" width={103} height={28} loading="eager" class="h-7 w-auto brightness-0 invert" />
+      <Image src={logo} alt="SelfEng" width={103} height={28} densities={[2, 3, 4]} loading="eager" class="h-7 w-auto" />
     </a>
 
     <h1 class="mt-6 text-[2.6rem] leading-[1.02] font-black tracking-[-0.03em] text-balance md:text-[3.6rem] lg:mt-8 lg:text-center lg:text-[4.2rem]">

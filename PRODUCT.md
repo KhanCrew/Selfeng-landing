@@ -42,7 +42,7 @@ Visitors come from an ad, on a phone, often on LTE, in the Uzbek language (Latin
 
 ## Evidence on Hand
 
-- Teacher photo `src/assets/bekzod.jpg`, intro poster `src/assets/intro-poster*.webp`, logo `src/assets/selfeng-logo-header.webp`; 3D emoji in `public/emoji/` (Fluent Emoji, MIT). Platform screenshots `assets/photos/Video screenshot 1–6.png` stay out of the page (owner, 2026-12-08).
+- Teacher photo `src/assets/bekzod.jpg`, intro poster `src/assets/intro-poster*.webp`, logo `src/assets/selfeng-logo-white.png`; 3D emoji in `public/emoji/` (Fluent Emoji, MIT). Platform screenshots `assets/photos/Video screenshot 1–6.png` stay out of the page (owner, 2026-12-08).
 - Robot images in `assets/photos/` carry stock watermarks: not usable.
 - No testimonials, student counts, ratings or results data exist: never invent them.
 
