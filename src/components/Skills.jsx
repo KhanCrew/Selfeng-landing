@@ -16,7 +16,7 @@ const knock = (shelf) => document.querySelector("snow-drift")?.triggerAvalanche?
 export default function Skills() {
   return (
     <Tabs.Root defaultValue={SKILLS[0].icon} className="lg:grid lg:grid-cols-[minmax(0,560px)_1fr] lg:items-center lg:gap-10">
-      <Tabs.List className="grid max-w-[560px] grid-cols-3 gap-3 md:gap-4" aria-label="Kursdagi 9 yo‘nalish">
+      <Tabs.List className="mx-auto grid max-w-[560px] grid-cols-3 gap-3 md:gap-4 lg:mx-0" aria-label="Kursdagi 9 yo‘nalish">
         {/* No boxes: the chosen icon grows and wiggles, the rest fade back. */}
         {SKILLS.map((s) => (
           <Tabs.Tab
@@ -41,7 +41,7 @@ export default function Skills() {
       </Tabs.List>
 
       {SKILLS.map((s) => (
-        <Tabs.Panel key={s.icon} value={s.icon} className="skill-panel mt-6 max-w-[560px] rounded-[28px] lg:mt-0 lg:max-w-none lg:py-10 bg-coral-night shadow-[0_24px_48px_-24px_rgba(90,10,25,.7)] px-6 py-6 text-white md:px-8 md:py-7">
+        <Tabs.Panel key={s.icon} value={s.icon} className="skill-panel mx-auto mt-6 max-w-[560px] rounded-[28px] lg:mx-0 lg:mt-0 lg:max-w-none lg:py-10 bg-coral-night shadow-[0_24px_48px_-24px_rgba(90,10,25,.7)] px-6 py-6 text-white md:px-8 md:py-7">
           <p className="text-[15px] font-black text-sun" lang="en">{s.name}</p>
           {s.fix ? (
             <p className="mt-2 text-[1.6rem] leading-snug font-black md:text-3xl" lang="en">

@@ -22,7 +22,7 @@ export default function StageStory() {
   return (
     <MotionConfig reducedMotion="user">
       <motion.div
-        className="stages mx-auto max-w-[1000px] px-5 pt-14 pb-4 md:pt-20"
+        className="stages mx-auto max-w-[1000px] px-5 pt-14 pb-4 text-center md:pt-20"
         data-live={live || undefined}
         initial="hidden"
         whileInView="shown"
@@ -62,7 +62,7 @@ export default function StageStory() {
                   shown: { opacity: 1, x: 0, transition: { type: "spring", bounce: 0.2, duration: 0.6, delay: 0.35 + i * STEP } },
                 }}
               >
-                <p className="flex items-baseline gap-2">
+                <p className="flex flex-wrap items-baseline justify-center gap-x-2">
                   <span className="text-[1.45rem] leading-tight font-black md:text-[1.8rem]" lang="en">{s.name}</span>
                   <span className="text-[14px] font-black whitespace-nowrap" style={{ color: LOOK[i].ink }}>{s.from} → {s.to}</span>
                 </p>
