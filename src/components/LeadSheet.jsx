@@ -53,9 +53,9 @@ export default function LeadSheet() {
                 <Close className="size-7" />
               </Drawer.Close>
               <Drawer.Content className="mt-3">
-                <img src={`/icons/${c.img}.webp`} alt="" width="72" height="72" className="size-[72px]" />
-                <Drawer.Title className="mt-2 text-[1.85rem] leading-tight font-black tracking-[-0.02em]">{c.title}</Drawer.Title>
-                <Drawer.Description className="mt-1 mb-5 text-[17px] font-semibold text-ink-soft">{c.text}</Drawer.Description>
+                <img src={`/icons/${c.img}.webp`} alt="" width="72" height="72" className="mx-auto size-[72px]" />
+                <Drawer.Title className="mt-2 text-center text-[1.85rem] leading-tight font-black tracking-[-0.02em]">{c.title}</Drawer.Title>
+                <Drawer.Description className="mt-1 mb-5 text-center text-[17px] font-semibold text-ink-soft">{c.text}</Drawer.Description>
                 <LeadForm key={mode} variant="sheet" mode={mode} />
                 {mode === "info" && (
                   <p className="mt-4 text-center text-[15px] font-bold text-ink-soft">

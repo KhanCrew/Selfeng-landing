@@ -166,7 +166,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
       </div>
 
       {state.step === "error" && <p role="alert" className="text-center text-[15px] font-bold text-bad">{SEND_ERROR}</p>}
-      <p className="flex items-center justify-center gap-1.5 text-[14px] font-semibold text-ink-soft">
+      <p className="flex items-center justify-center gap-1.5 text-center text-[14px] font-semibold text-ink-soft">
         <Lock className="size-4 shrink-0" /> Ma’lumotlaringiz faqat siz bilan bog‘lanish uchun ishlatiladi.
       </p>
     </form>
