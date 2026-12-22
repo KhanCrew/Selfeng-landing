@@ -31,6 +31,14 @@ test("buildLead keeps the CRM payload shape", () => {
   assert.match(lead.submissionId, /^[0-9a-f-]{36}$/);
 });
 
+test("leads from /kurs, the ad page, are marked; other pages are not", (t) => {
+  t.after(() => delete globalThis.location);
+  for (const [pathname, page] of [["/kurs", "selfeng-kurs"], ["/kurs/", "selfeng-kurs"], ["/", "selfeng"], ["/kurslar", "selfeng"]]) {
+    globalThis.location = { pathname };
+    assert.equal(buildLead({ name: "Ali", phone: "901234567", source: "form-info" }).page, page, pathname);
+  }
+});
+
 test("a retry can keep its submissionId, and a hanging request is cut off", async () => {
   const submissionId = "13abdacd-a0da-40eb-b7f0-609ea00000d3";
   assert.equal(buildLead({ name: "Ali", phone: "901234567", source: "form-info", submissionId }).submissionId, submissionId);

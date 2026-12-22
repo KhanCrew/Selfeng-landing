@@ -28,13 +28,16 @@ export function checkPhone(value) {
   return "";
 }
 
+// selfeng.uz/kurs is the home page for ads: the API sends its leads to the CRM as Target Web.
+const pageName = () => (/^\/kurs\/?$/.test(globalThis.location?.pathname ?? "") ? "selfeng-kurs" : "selfeng");
+
 export function buildLead({ name, phone, source, website = "", submissionId = crypto.randomUUID() }) {
   return {
     submissionId,
     name: name.trim(),
     phone: "+998" + digitsOf(phone),
     source,
-    page: "selfeng",
+    page: pageName(),
     createdAt: new Date().toISOString(),
     website,
   };
