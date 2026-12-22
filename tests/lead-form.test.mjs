@@ -73,3 +73,27 @@ test("analytics stay on the page: Meta Pixel, Buzzi Stats, Umami", async () => {
   assert.match(layout, /go\.pixolog\.com\/clicks\.js/);
   assert.match(layout, /stats\.selfeng\.uz\/script\.js" data-website-id="c46d55e9-c1db-43ea-9974-f6662c529f4a"/);
 });
+
+test("the /kurs pixel starts on selfeng.uz only, and names each tap once", async () => {
+  const { eventOfClick, startKursPixel } = await import("../src/lib/kursPixel.js");
+  const calls = [];
+  globalThis.window = { fbq: (...args) => calls.push(args) };
+  globalThis.document = { addEventListener() {} };
+  globalThis.location = { hostname: "localhost", pathname: "/kurs" };
+  startKursPixel();
+  assert.equal(calls.length, 0);
+  globalThis.location.hostname = "selfeng.uz";
+  startKursPixel();
+  assert.deepEqual(calls.map((c) => c.slice(0, 3)), [
+    ["init", "3795941923892425"],
+    ["trackSingle", "3795941923892425", "PageView"],
+    ["trackSingle", "3795941923892425", "ViewContent"],
+  ]);
+  for (const key of ["window", "document", "location"]) delete globalThis[key];
+
+  const tap = (part) => eventOfClick({ closest: (selector) => selector.includes(part) || null })?.[1];
+  assert.equal(tap('data-open="free"'), "BepulDarsClick");
+  assert.equal(tap('data-open="info"'), "Contact");
+  assert.equal(tap("t.me/selfengsupport"), "Contact");
+  assert.equal(tap("nothing"), undefined);
+});
