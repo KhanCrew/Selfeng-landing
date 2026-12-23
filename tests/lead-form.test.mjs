@@ -1,13 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { CONFIG, MODES, buildLead, checkName, checkPhone, digitsOf, sendLead } from "../src/lib/lead.js";
+import { CONFIG, MODES, buildLead, checkName, checkPhone, digitsOf, sendLead, telegramUrl } from "../src/lib/lead.js";
 
 const read = (p) => readFile(new URL(p, import.meta.url), "utf8");
 
 test("lead forms post to the production CRM bridge and the bot's t.me page", () => {
   assert.equal(CONFIG.leadEndpoint, "https://selfeng.uz/landing-leads/landing-leads");
-  assert.equal(CONFIG.telegramUrl, "https://t.me/SelfEnguzbot?start=web");
+  assert.equal(telegramUrl(), "https://t.me/SelfEnguzbot?start=web");
   assert.equal(MODES.free.source, "modal-free");
   assert.equal(MODES.info.source, "modal-enroll");
 });
@@ -36,6 +36,7 @@ test("leads from /kurs, the ad page, are marked; other pages are not", (t) => {
   for (const [pathname, page] of [["/kurs", "selfeng-kurs"], ["/kurs/", "selfeng-kurs"], ["/", "selfeng"], ["/kurslar", "selfeng"]]) {
     globalThis.location = { pathname };
     assert.equal(buildLead({ name: "Ali", phone: "901234567", source: "form-info" }).page, page, pathname);
+    assert.equal(telegramUrl(), `https://t.me/SelfEnguzbot?start=${page === "selfeng" ? "web" : "kurs"}`, pathname);
   }
 });
 
@@ -60,7 +61,7 @@ test("the free lesson opens the bot only after the CRM accepted the lead", async
   const src = await read("../src/components/LeadForm.jsx");
   const sent = src.indexOf("await sendLead(");
   const tracked = src.indexOf("trackLead()", sent);
-  const redirect = src.indexOf("window.location.href = CONFIG.telegramUrl");
+  const redirect = src.indexOf("window.location.href = telegramUrl()");
   assert.ok(sent > -1 && tracked > sent && redirect > tracked);
   assert.match(src, /name="website"/);
   assert.match(src, /data-buzzi-manual=/);
