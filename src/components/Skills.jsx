@@ -3,9 +3,9 @@ import { SKILLS } from "../data/content.js";
 
 // Where snow can rest on each 3D icon: top / left / width of its top face, in % of the icon,
 // measured from the icon's alpha (topmost row that is solid for over a third of its width).
-// grammar (a check mark) has no such row: its shelf is the tip of the long arm.
+// grammar-check has no such row: its shelf is the tip of the long arm.
 const SHELF = {
-  grammar: [30, 72, 22], speaking: [25, 34, 36], listening: [13, 32, 37],
+  "grammar-check": [30, 72, 22], speaking: [25, 34, 36], listening: [13, 32, 37],
   reading: [31, 11, 78], writing: [23, 57, 36], vocabulary: [13, 9, 42],
   phrasal: [26, 33, 54], idioms: [13, 32, 37], collocations: [21, 18, 64],
 };

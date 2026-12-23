@@ -2,7 +2,7 @@
 export const PRICE = 880000;
 
 export const SKILLS = [
-  { name: "Grammar", icon: "grammar", en: "I am agree.", fix: "I agree.", uz: "«agree» fe’l, oldidan «am» kerak emas" },
+  { name: "Grammar", icon: "grammar-check", en: "I am agree.", fix: "I agree.", uz: "«agree» fe’l, oldidan «am» kerak emas" },
   { name: "Speaking", icon: "speaking", en: "Could you say that again, please?", uz: "Iltimos, yana bir bor aytib yuborasizmi?" },
   { name: "Listening", icon: "listening", en: "I’m gonna call you later.", uz: "gonna = going to: jonli nutqda shunday eshitiladi" },
   { name: "Reading", icon: "reading", en: "Skim first, then read for detail.", uz: "Avval ko‘z yugurtiring, keyin sinchiklab o‘qing" },
@@ -15,8 +15,8 @@ export const SKILLS = [
 
 // One English line per level: the sentence grows as the level does.
 export const STAGES = [
-  { name: "Foundation", from: "0", to: "A1", en: "Hi! I’m Aziz. I’m from Tashkent.", uz: "O‘zingizni tanishtirasiz, oddiy savollarga javob berasiz" },
-  { name: "Building", from: "A1", to: "A2", en: "Last summer I visited my grandparents in Samarkand.", uz: "O‘tgan voqealar, oila, kundalik hayot haqida gapirasiz" },
-  { name: "Fluency", from: "A2", to: "B1", en: "If I had more free time, I would travel more.", uz: "Fikringizni tushuntirasiz, sayohatda bemalol muloqot qilasiz" },
-  { name: "Confidence", from: "B1", to: "B2", en: "I’ve been learning English for a year, and it’s really paying off.", uz: "Film va suhbatni tushunasiz, tabiiy va ishonchli gapirasiz" },
+  { name: "Foundation", from: "0", to: "A1", en: "Hi! I’m Aziz. I’m from Tashkent." },
+  { name: "Building", from: "A1", to: "A2", en: "Last summer I visited my grandparents in Samarkand." },
+  { name: "Fluency", from: "A2", to: "B1", en: "If I had more free time, I would travel more." },
+  { name: "Confidence", from: "B1", to: "B2", en: "I’ve been learning English for a year, and it’s really paying off." },
 ];

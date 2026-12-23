@@ -68,7 +68,6 @@ export default function StageStory() {
                 </p>
                 <p className="mt-1.5 inline-block rounded-[18px] border-2 border-line bg-white px-3.5 py-2 text-[15px] leading-snug font-bold md:text-[17px]" lang="en">{s.en}</p>
               </motion.div>
-              <motion.p variants={slideIn(i)} className="col-start-2 mt-1.5 text-[14px] leading-snug font-semibold text-ink-soft md:text-[16px]">{s.uz}</motion.p>
             </li>
           ))}
         </ol>

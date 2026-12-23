@@ -7,7 +7,7 @@ const KURS_PIXEL = "3795941923892425"; // selfeng.uz kurs
 /** The event a tap on the page means for the ad pixel, or null. */
 export function eventOfClick(target) {
   if (target.closest('[data-sticky] [data-open="free"]')) return ["trackSingleCustom", "BepulDarsClick", { joy: "sticky" }];
-  // "Savolim bor" is a form on this page, not a Telegram link.
+  // "Ma’lumot olish" is a form on this page, not a Telegram link.
   if (target.closest('[data-open="info"], #ariza button[value="info"]')) return ["trackSingle", "Contact", { destination: "forma", source: "kurs" }];
   if (target.closest(`a[href="${CONFIG.supportUrl}"]`)) return ["trackSingle", "Contact", { destination: "telegram", source: "kurs" }];
   return null;

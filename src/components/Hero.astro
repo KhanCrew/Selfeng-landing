@@ -9,13 +9,6 @@ import { Highlighter } from "./ui/highlighter";
 import Count from "./Count.jsx";
 import { CONFIG } from "../lib/lead.js";
 
-// Skill stickers stuck on the video's edges: the headline's "skill chips".
-const STICKERS = [
-  { name: "Listening", img: "listening", pos: "left-[3%] -top-5 rotate-[-7deg] md:-top-7", d: 0 },
-  { name: "Speaking", img: "speaking", pos: "right-[3%] -top-4 rotate-[6deg] md:top-[30%] md:-right-4 lg:-right-8", d: 1 },
-  { name: "Grammar", img: "grammar", pos: "hidden -left-4 top-[52%] rotate-[-4deg] md:block lg:-left-8", d: 2 },
-];
-
 const FACTS = [
   { label: "Tajriba", value: null, to: 12, unit: "yil", note: "tajriba" },
   { label: "Darslar", value: null, to: 680, suffix: "+", note: "videodars" },
@@ -62,15 +55,6 @@ const FACTS = [
         </span>
       </span>
       </HeroVideoDialog>
-
-      {STICKERS.map((s) => (
-        <span class={`sticker absolute z-10 ${s.pos}`} style={`--d:${s.d}`} lang="en" aria-hidden="true">
-          <span class="sticker-bob flex items-center gap-1 rounded-2xl bg-white py-1 pr-3 pl-1 text-[14px] font-black text-ink shadow-[0_14px_28px_-12px_rgba(120,20,30,.45)] md:gap-1.5 md:rounded-[20px] md:py-1.5 md:pr-4 md:pl-1.5 md:text-[18px]">
-            <img src={`/icons/${s.img}.webp`} alt="" width="48" height="48" class="size-8 md:size-12" />
-            {s.name}
-          </span>
-        </span>
-      ))}
     </div>
 
     <dl class="mt-9 flex justify-between gap-2 px-1 text-center md:mt-12 md:justify-center md:gap-20">

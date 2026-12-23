@@ -160,7 +160,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
             pendingLabel="Yuborilmoqda" successLabel="Yuborildi" errorLabel="Qayta urinish"
             className={`btn h-[60px] rounded-full font-black px-6 text-[18px] disabled:opacity-70 ${variant === "inline" ? "btn-ghost bg-tint text-coral-ink hover:bg-[#ffdcd6]" : "btn-coral bg-coral-deep text-white hover:bg-coral-deep"}`}
           >
-            {variant === "inline" ? "Savolim bor" : "Yuborish"}
+            {variant === "inline" ? "Ma’lumot olish" : "Yuborish"}
           </ParticleButton>
         )}
       </div>
