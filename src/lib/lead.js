@@ -3,7 +3,7 @@ import { isValidPhoneNumber } from "libphonenumber-js/min";
 
 export const CONFIG = {
   leadEndpoint: "https://selfeng.uz/landing-leads/landing-leads",
-  telegramUrl: "https://t.me/SelfEnguzbot?start=web",
+  telegramUrl: "https://t.me/SelfEnguzbot?start=",
   supportUrl: "https://t.me/selfengsupport",
   youtubeEmbedUrl: "https://www.youtube.com/embed/jkKgSbUv1E4",
   visitEndpoint: "https://selfeng-visits.shohruxaxmedov04.workers.dev/hit",
@@ -29,7 +29,10 @@ export function checkPhone(value) {
 }
 
 // selfeng.uz/kurs is the home page for ads: the API sends its leads to the CRM as Target Web.
-const pageName = () => (/^\/kurs\/?$/.test(globalThis.location?.pathname ?? "") ? "selfeng-kurs" : "selfeng");
+const isKurs = () => /^\/kurs\/?$/.test(globalThis.location?.pathname ?? "");
+
+// The bot counts people from /kurs apart from the rest of the site.
+export const telegramUrl = () => CONFIG.telegramUrl + (isKurs() ? "kurs" : "web");
 
 export function buildLead({ name, phone, source, website = "", submissionId = crypto.randomUUID() }) {
   return {
@@ -37,7 +40,7 @@ export function buildLead({ name, phone, source, website = "", submissionId = cr
     name: name.trim(),
     phone: "+998" + digitsOf(phone),
     source,
-    page: pageName(),
+    page: isKurs() ? "selfeng-kurs" : "selfeng",
     createdAt: new Date().toISOString(),
     website,
   };

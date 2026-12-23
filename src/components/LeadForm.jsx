@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useMaskito } from "@maskito/react";
 import { maskitoPhone } from "@maskito/phone";
 import metadata from "libphonenumber-js/min/metadata";
-import { CONFIG, MODES, buildLead, checkName, checkPhone, digitsOf, sendLead, stat, trackLead } from "../lib/lead.js";
+import { MODES, buildLead, checkName, checkPhone, digitsOf, sendLead, stat, telegramUrl, trackLead } from "../lib/lead.js";
 import { Arrow, Check, Lock, Plane, Warn } from "./icons.js";
 import { HaloInput } from "./ui/halo-input";
 import ParticleButton from "./kokonutui/particle-button";
@@ -78,7 +78,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
       // Let the button's burst and the confetti land before the thank-you (or Telegram) replaces the form.
       await new Promise((r) => setTimeout(r, 900));
       setState({ step: "done", intent, name: name.trim() });
-      if (intent === "free") window.location.href = CONFIG.telegramUrl;
+      if (intent === "free") window.location.href = telegramUrl();
     } catch {
       setState({ step: "error", intent });
     }
@@ -94,7 +94,7 @@ export default function LeadForm({ variant = "sheet", mode = "free" }) {
           {free ? "Bepul dars Telegram botda ochilyapti." : "Arizangiz qabul qilindi. Tez orada siz bilan bog‘lanamiz."}
         </p>
         {free && (
-          <a href={CONFIG.telegramUrl} className="btn btn-coral mt-5 h-14 px-7 text-[18px]">
+          <a href={telegramUrl()} className="btn btn-coral mt-5 h-14 px-7 text-[18px]">
             <Plane className="size-6" /> Telegramni ochish
           </a>
         )}
